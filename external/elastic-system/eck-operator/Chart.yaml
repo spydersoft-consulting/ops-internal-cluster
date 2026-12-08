@@ -1,11 +1,11 @@
+name: eck-operator
+version: 3.6.0
+type: application
 apiVersion: v2
-version: 3.5.0
+appVersion: 2.6.1
 dependencies:
 - name: eck-operator
   repository: https://helm.elastic.co
-  version: 3.5.0
-name: eck-operator
-type: application
-appVersion: 2.6.1
+  version: 3.6.0
 
 
