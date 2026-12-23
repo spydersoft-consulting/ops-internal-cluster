@@ -1,90 +1,90 @@
+service:
+  main:
+    ports:
+      metrics:
+        port: 9130
+        primary: true
+        protocol: TCP
+        enabled: true
+      http:
+        enabled: false
+    controller: main
+    type: ClusterIP
+    annotations:
+      metrics.spydersoft.io/scheme: http
+      metrics.spydersoft.io/path: /metrics
+      metrics.spydersoft.io/scrape: "true"
+      metrics.spydersoft.io/port: "9130"
+    primary: true
 serviceMonitor:
   main:
     endpoints:
-    - path: /metrics
-      scheme: http
+    - port: metrics
       interval: 1m
       scrapeTimeout: 30s
-      port: metrics
+      scheme: http
+      path: /metrics
     enabled: false
     serviceName: '{{ include "bjw-s.common.lib.chart.names.fullname" $ }}'
 ingress:
   main:
     enabled: false
 influxdb:
-  architecture: standalone
   database: unifi
-  authEnabled: false
-  enabled: false
   persistence:
     enabled: false
+  authEnabled: false
+  enabled: false
+  architecture: standalone
 controllers:
   main:
     revisionHistoryLimit: 3
-    strategy: Recreate
     containers:
       main:
-        probes:
-          startup:
-            type: TCP
-            enabled: true
-            spec:
-              initialDelaySeconds: 0
-              failureThreshold: 30
-              timeoutSeconds: 1
-              periodSeconds: 5
-            custom: false
-          liveness:
-            type: TCP
-            enabled: true
-            spec:
-              initialDelaySeconds: 0
-              failureThreshold: 3
-              timeoutSeconds: 1
-              periodSeconds: 10
-            custom: false
-          readiness:
-            type: TCP
-            enabled: true
-            spec:
-              initialDelaySeconds: 0
-              failureThreshold: 3
-              timeoutSeconds: 1
-              periodSeconds: 10
-            custom: false
-        env:
-          TZ: America/New_York
-          UP_INFLUXDB_DISABLE: true
-          UP_UNIFI_DEFAULT_URL: https://unifi
         image:
-          tag: v5.12.0
-          repository: ghcr.io/unpoller/unpoller
           pullPolicy: IfNotPresent
+          tag: v5.13.5
+          repository: ghcr.io/unpoller/unpoller
         resources:
           requests:
             cpu: 10m
         envFrom:
         - secretRef:
             name: unifi-poller
-    replicas: 1
+        probes:
+          startup:
+            spec:
+              initialDelaySeconds: 0
+              failureThreshold: 30
+              timeoutSeconds: 1
+              periodSeconds: 5
+            enabled: true
+            custom: false
+            type: TCP
+          liveness:
+            spec:
+              initialDelaySeconds: 0
+              failureThreshold: 3
+              timeoutSeconds: 1
+              periodSeconds: 10
+            enabled: true
+            custom: false
+            type: TCP
+          readiness:
+            spec:
+              initialDelaySeconds: 0
+              failureThreshold: 3
+              timeoutSeconds: 1
+              periodSeconds: 10
+            enabled: true
+            custom: false
+            type: TCP
+        env:
+          TZ: America/New_York
+          UP_UNIFI_DEFAULT_URL: https://unifi
+          UP_INFLUXDB_DISABLE: true
     enabled: true
     type: deployment
-service:
-  main:
-    type: ClusterIP
-    controller: main
-    annotations:
-      metrics.spydersoft.io/scheme: http
-      metrics.spydersoft.io/scrape: "true"
-      metrics.spydersoft.io/path: /metrics
-      metrics.spydersoft.io/port: "9130"
-    ports:
-      http:
-        enabled: false
-      metrics:
-        primary: true
-        protocol: TCP
-        enabled: true
-        port: 9130
-    primary: true
+    replicas: 1
+    strategy: Recreate
 
