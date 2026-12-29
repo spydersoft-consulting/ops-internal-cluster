@@ -1,11 +1,11 @@
-apiVersion: v2
-dependencies:
-- name: common
-  version: 5.2.0
-  repository: oci://ghcr.io/bjw-s-labs/helm
 version: 5.1.0
-type: application
-name: unifi-poller
+dependencies:
+- version: 5.2.0
+  name: common
+  repository: oci://ghcr.io/bjw-s-labs/helm
 appVersion: v2.9.2
+apiVersion: v2
+name: unifi-poller
+type: application
 
 

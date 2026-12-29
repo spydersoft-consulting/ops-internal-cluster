@@ -1,12 +1,12 @@
+version: 9.22.1
+dependencies:
+- version: 9.22.1
+  name: prometheus-snmp-exporter
+  repository: https://prometheus-community.github.io/helm-charts
+appVersion: 1.2.1
+apiVersion: v2
 description: SNMP Exporter for Synology
 name: synology-snmp-exporter
-dependencies:
-- repository: https://prometheus-community.github.io/helm-charts
-  version: 9.22.0
-  name: prometheus-snmp-exporter
-appVersion: 1.2.1
-version: 9.22.0
 type: application
-apiVersion: v2
 
 
