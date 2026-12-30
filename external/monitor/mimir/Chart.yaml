@@ -1,11 +1,11 @@
-apiVersion: v2
-appVersion: 2.6.0
-version: 6.2.3
 dependencies:
-- version: 6.2.3
-  name: mimir-distributed
+- name: mimir-distributed
   repository: https://grafana.github.io/helm-charts
-type: application
+  version: 6.2.4
+appVersion: 2.6.0
+version: 6.2.4
 name: mimir
+type: application
+apiVersion: v2
 
 
